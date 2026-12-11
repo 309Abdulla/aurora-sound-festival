@@ -1,0 +1,108 @@
+/* Aurora premium motion layer. Loaded last; no framework or external dependencies. */
+:root { --motion-header:78px; --motion-ease:cubic-bezier(.22,.75,.23,1); }
+html { scroll-behavior:smooth; scroll-padding-top:calc(var(--motion-header) + 12px); }
+main [id],footer [id] {scroll-margin-top:6px}
+/* One fixed header. The home hero remains underneath its transparent top state. */
+html body .site-header,html body .site-header.scrolled,
+html body:has(.cinema-hero) .site-header,html body:has(.cinema-hero) .site-header.scrolled,
+html[data-theme=light] body .site-header {
+ position:fixed!important;inset:0 0 auto!important;z-index:1000!important;
+ background:linear-gradient(180deg,rgba(13,8,29,.66),rgba(13,8,29,.16))!important;
+ border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;margin:0!important;padding:0!important;
+ transition:background .28s ease,box-shadow .28s ease,backdrop-filter .28s ease!important;
+}
+html body .site-header.scrolled,html body:has(.cinema-hero) .site-header.scrolled,
+html body .site-header:has(#siteNav.open){background:rgba(17,12,32,.91)!important;backdrop-filter:blur(18px) saturate(145%)!important;-webkit-backdrop-filter:blur(18px) saturate(145%)!important;box-shadow:0 1px 0 #b17fe32b,0 7px 28px #08041140!important}
+html[data-theme=light] body .site-header{background:linear-gradient(180deg,#f9f5ffe8,#f9f5ff80)!important}
+html[data-theme=light] body .site-header.scrolled,html[data-theme=light] body .site-header:has(#siteNav.open){background:#f8f4fbea!important;box-shadow:0 1px 0 #8562b333,0 7px 28px #33214818!important;backdrop-filter:blur(18px) saturate(140%)!important}
+html[data-theme=light] body .site-header :is(.brand,#siteNav a,.nav-utilities .utility-link,.nav-utilities .member-trigger,.theme-toggle){color:#231831!important;text-shadow:none!important}
+html[data-theme=light] body .site-header .nav-toggle span{background:#332148}
+body:not(:has(.cinema-hero)){padding-top:var(--motion-header)!important}
+html body #scrollTitle{display:none!important}
+html body .site-header .header-inner{min-height:var(--motion-header);width:min(1720px,calc(100% - 48px));gap:clamp(12px,1.6vw,26px)}
+html body .site-header #siteNav a{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+html body .site-header #siteNav a[aria-current=location]::after{opacity:1!important}
+html body .site-header #siteNav a[aria-current=location]{color:#e5a3ff!important}
+html[data-theme=light] body .site-header #siteNav a[aria-current=location]{color:#7521ad!important}
+html body .site-header #siteNav a:focus-visible{outline:2px solid #b879ff;outline-offset:4px}
+html body .motion-ticket{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:35px;white-space:nowrap;border-radius:30px;padding:7px 13px!important;color:white!important;font-size:.79rem;font-weight:750;text-decoration:none;background:linear-gradient(105deg,#8b32df,#bd32e0)!important;box-shadow:0 2px 15px #9c45e03c!important;border:1px solid #dba1ff66!important;transition:filter .2s,box-shadow .2s!important}
+.motion-ticket:hover,.motion-ticket:focus-visible{filter:brightness(1.14);box-shadow:0 0 17px #c66aff77!important}
+#aurora-scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1001;pointer-events:none;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#914cff,#d957f1,#49dcf3);box-shadow:0 0 7px #bd6df888;transition:transform .08s linear}
+html body .studio-pop:not(.support-panel){top:calc(var(--motion-header) + 8px)!important;z-index:1010!important;max-height:calc(100dvh - var(--motion-header) - 20px);overflow:auto}
+html body .skip{z-index:1200!important}
+.motion-info-link{display:flex;justify-content:flex-end;margin-top:12px;margin-bottom:10px}
+.motion-experience-link{display:block;width:fit-content;margin-top:12px}
+.motion-tagline{font-size:.81rem!important;text-transform:uppercase;letter-spacing:.2em!important;font-weight:750;color:#e5c4ff!important;margin:12px 0 0!important}
+/* Preserve old hero text, but prevent competing scroll transforms and perpetual animations. */
+html body .cinema-hero .hero-copy{animation:none!important;opacity:1!important;transform:none!important}
+html body #heroTitle .headline-year{animation:motion-gradient 1.45s .35s ease-out both!important}
+html body .hero-video,html body .party-video{transition:opacity .68s var(--motion-ease)!important}
+@keyframes motion-gradient{from{background-position:95% 50%}to{background-position:10% 50%}}
+@keyframes motion-logo{from{opacity:0;translate:0 -5px}to{opacity:1;translate:none}}
+@keyframes motion-heading{from{opacity:0;translate:0 21px;clip-path:inset(0 0 85% 0)}to{opacity:1;translate:none;clip-path:inset(0 -5% -10% 0)}}
+@keyframes motion-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:none}}
+@keyframes motion-image{from{opacity:.3;scale:1.025}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ .premium-ready .site-header .brand{animation:motion-logo .4s var(--motion-ease) both}
+ .premium-ready #heroTitle .headline-line{animation:motion-heading .65s .06s var(--motion-ease) both!important}
+ .premium-ready #heroTitle .headline-line:nth-child(2){animation-delay:.17s!important}
+ .premium-ready #heroTitle em{animation:motion-rise .55s .29s var(--motion-ease) both!important}
+ .premium-ready .hero-copy .cinema-kicker{animation:motion-rise .43s var(--motion-ease) both!important}
+ .premium-ready .hero-copy>p{animation:motion-rise .55s .37s var(--motion-ease) both!important}
+ .premium-ready .hero-copy .motion-tagline{animation-delay:.29s!important}
+ .premium-ready .hero-copy .cinema-meta{animation:motion-rise .55s .42s var(--motion-ease) both!important}
+ .premium-ready .hero-copy .hero-actions,.premium-ready .hero-copy .hero-discover{animation:motion-rise .53s .48s var(--motion-ease) both!important}
+ .premium-ready .hero-copy :is(a,button):focus-visible,.premium-ready .hero-actions:focus-within{animation:none!important;opacity:1!important;translate:none!important}
+ .motion-revealed{animation:motion-rise .59s var(--motion-delay,0ms) var(--motion-ease) both!important}
+ .motion-revealed.motion-image{animation:motion-image .6s var(--motion-delay,0ms) var(--motion-ease) both!important}
+ .motion-revealed.motion-card>img{animation:motion-image .54s calc(var(--motion-delay,0ms) + 35ms) var(--motion-ease) both}
+ .motion-revealed.motion-card> :is(h3,strong){animation:motion-rise .42s calc(var(--motion-delay,0ms) + 85ms) var(--motion-ease) both}
+ .motion-revealed:focus-within,.motion-revealed:focus-visible{animation:none!important;opacity:1!important;translate:none!important}
+}
+/* Hover uses the existing card transform, independent of reveal translate. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html body :is(.artist-card,.discovery-card,.performer-related-card,.experience-card,.quick-links>a,.stage-preview){transition:transform .3s var(--motion-ease),box-shadow .3s,border-color .3s!important}
+ html body :is(.artist-card,.discovery-card,.performer-related-card,.experience-card,.quick-links>a,.stage-preview):is(:hover,:focus-visible){transform:translateY(-6px) scale(1.045)!important;z-index:25!important;box-shadow:0 15px 32px #07041488,0 0 16px #bc61f55e!important}
+ html body :is(.artist-card,.discovery-card,.performer-related-card,.experience-card,.stage-preview) img{transition:transform .38s var(--motion-ease)!important}
+ html body :is(.artist-card,.discovery-card,.performer-related-card,.experience-card,.stage-preview):hover img{transform:scale(1.045)!important}
+}
+/* Keep all controls at the top; collapse into the existing menu before desktop crowding. */
+@media(min-width:1281px){html body .site-header #siteNav{gap:clamp(17px,2.15vw,44px)!important}html body .site-header .header-inner{gap:clamp(13px,1.4vw,24px)}html body .nav-utilities{gap:6px!important}}
+@media(max-width:1280px){
+ :root{--motion-header:68px}
+ html body .site-header .header-inner{width:calc(100% - 28px);gap:8px}
+ html body .site-header .nav-toggle{display:block!important;margin-left:auto!important;width:37px;height:37px;padding:7px;border:none!important}
+ html body .site-header #siteNav{display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;margin:0!important;width:100%!important;padding:12px 20px!important;flex-direction:column!important;align-items:stretch!important;gap:4px!important;max-height:calc(100dvh - var(--motion-header) - 14px);overflow:auto;flex-wrap:nowrap!important;background:#171025f5!important;backdrop-filter:blur(20px)!important;border:0!important;box-shadow:0 12px 30px #08041155!important}
+ html body .site-header #siteNav.open{display:flex!important}
+ html body .site-header #siteNav a{padding:12px 10px!important;font-size:1rem!important;white-space:normal!important;text-align:left!important}
+ html body .site-header #siteNav a::after{left:10px!important;right:auto!important;width:32px!important;bottom:3px!important}
+ html[data-theme=light] body .site-header #siteNav{background:#f9f4fff5!important}
+}
+@media(max-width:700px){
+ :root{--motion-header:64px}
+ html body .site-header .header-inner{width:calc(100% - 14px);gap:3px;min-height:64px}
+ html body .site-header .brand{font-size:.75rem!important;gap:4px!important;white-space:nowrap;flex-shrink:0}
+ html body .site-header .brand-star{width:23px!important;min-width:23px!important;height:28px!important}
+ html body .site-header .brand-star svg{width:23px!important;height:25px!important}
+ html body .site-header .brand small{font-size:.39rem!important}
+ html body .site-header .nav-toggle{width:29px;height:34px;padding:4px}
+ html body .site-header .nav-utilities{gap:1px!important}
+ html body .site-header .motion-ticket{font-size:0;padding:0 6px!important;min-height:30px}
+ html body .site-header .motion-ticket::after{content:'Tickets';font-size:.68rem}
+ html body .site-header .nav-utilities :is(.utility-link,.theme-toggle,.member-trigger){min-width:27px!important;width:auto;min-height:30px!important;padding:3px!important}
+ html body .site-header .nav-utilities .schedule-link{display:none!important}
+ html body .site-header .nav-utilities .member-name,html body .site-header .nav-utilities .account-link span{display:none!important}
+ html body .site-header .nav-utilities .utility-link svg{width:17px;height:17px}
+ html body .site-header .nav-utilities .member-trigger .member-avatar{width:26px!important;height:26px!important}
+ .motion-info-link{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+ .motion-revealed,.premium-ready #heroTitle *, .premium-ready .hero-copy>*{opacity:1!important;translate:none!important;clip-path:none!important}
+ html body :is(.artist-card,.discovery-card,.experience-card,.quick-links>a,.stage-preview,.performer-related-card):hover{transform:none!important}
+}
+.motion-mobile-only{display:none!important}@media(max-width:700px){html body .site-header #siteNav .motion-mobile-only{display:block!important}}
+@media(min-width:1281px) and (max-width:1450px){html body .site-header #siteNav{gap:clamp(13px,1.65vw,24px)!important}}
+@media(prefers-reduced-motion:reduce){html body #heroTitle .headline-year,html body .premium-ready .site-header .brand,html body .hero-video,html body .party-video{animation:none!important;transition:none!important}}

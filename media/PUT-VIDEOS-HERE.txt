@@ -1,0 +1,1 @@
+Install reviewed native 4K MP4s by section, for example night24-hero.mp4, night24-programme.mp4, night24-lineup.mp4, night24-stages.mp4, night24-experience.mp4, night24-tickets.mp4 and night24-info.mp4. See TOPIC-MEDIA-UPDATE.md at the project root. The bundled club-soundtrack.mp3 is original demo music; no actual 4K footage is bundled.

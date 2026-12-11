@@ -1,0 +1,8 @@
+/* Local muted motion teaser and compact real-data programme preview. */
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id),hero=$('heroVideo'),toggle=$('heroToggle'),dialog=$('trailerDialog'),trailer=$('trailerVideo');
+ const d=window.AURORA_DATA;const list=$('homeTimetable');const time=x=>x.slice(11,16);const lookup=new Map(d.performers.map(p=>[p.id,p]));
+ function preview(date){document.querySelectorAll('#homeDays button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.date===date)));list.replaceChildren();const shows=d.programme.filter(e=>e.date===date).sort((a,b)=>a.start.localeCompare(b.start));const header=document.createElement('div');header.className='preview-head';header.innerHTML='<span>Time</span><span>Main Stage</span><span>Electronic Dome</span>';list.append(header);const starts=[...new Set(shows.map(s=>time(s.start)))].slice(0,4);for(const t of starts){const row=document.createElement('div');row.className='preview-row';const label=document.createElement('span');label.textContent=t;row.append(label);for(const v of d.venues){const cell=document.createElement('div');const e=shows.find(s=>s.venueId===v.id&&time(s.start)===t);if(e){const a=document.createElement('a');a.href='performer.html?id='+encodeURIComponent(e.performerIds[0]);a.textContent=lookup.get(e.performerIds[0]).name;const small=document.createElement('small');small.textContent=time(e.start)+'–'+time(e.end);a.append(small);cell.append(a);}else cell.textContent='—';row.append(cell);}list.append(row);}}
+ $('homeDays').addEventListener('click',e=>{const b=e.target.closest('button[data-date]');if(b)preview(b.dataset.date);});preview('2027-07-09');
+})();

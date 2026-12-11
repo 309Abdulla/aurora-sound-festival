@@ -1,0 +1,1 @@
+window.AURORA_PHOTO_CREDITS = {};

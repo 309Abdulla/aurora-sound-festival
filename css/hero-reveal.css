@@ -1,0 +1,38 @@
+/* Single entrance on this homepage only: no independent text sweep or replay. */
+html body.compact-home .cinema-hero .hero-copy,html body.compact-home .cinema-hero .hero-copy *{animation:none!important;transition:none!important;filter:none!important;transform:none!important;clip-path:none!important}
+html body.compact-home .cinema-hero .hero-copy,html body.compact-home .cinema-hero #heroTitle{opacity:1!important;background:none!important;-webkit-text-fill-color:initial!important;color:white!important}
+html body.compact-home .cinema-hero #heroTitle .headline-line{background:linear-gradient(100deg,#fff 15%,#e8c5ff 100%)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body.compact-home .cinema-hero #heroTitle .headline-year{background:none!important;color:#cb54f2!important;-webkit-text-fill-color:#cb54f2!important;font-weight:900!important}
+html body.compact-home .cinema-hero #heroTitle em{background:none!important;color:#e59cff!important;-webkit-text-fill-color:#e59cff!important}
+@keyframes auroraOnceEntrance{0%{opacity:0;translate:0 22px}100%{opacity:1;translate:0 0}}
+html[data-hero-entrance="waiting"] body.compact-home .cinema-hero .hero-copy [data-hero-reveal]{visibility:hidden!important;opacity:0!important;animation:none!important}
+html[data-hero-entrance="running"] body.compact-home .cinema-hero .hero-copy [data-hero-reveal]{visibility:visible!important;animation:auroraOnceEntrance .85s var(--entrance-delay,0s) cubic-bezier(.2,.7,.2,1) both!important}
+/* Transform on these animated children must be left to the keyframes. */
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="0"]{--entrance-delay:0s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="1"]{--entrance-delay:.35s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="2"]{--entrance-delay:.70s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="3"]{--entrance-delay:1.05s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="4"]{--entrance-delay:1.35s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="5"]{--entrance-delay:1.65s}
+html body.compact-home .cinema-hero .hero-copy [data-hero-reveal="6"]{--entrance-delay:1.95s}
+html body.compact-home .cinema-hero .hero-inner{min-height:100svh!important;padding-top:clamp(100px,10vw,150px)!important;padding-bottom:100px!important}
+html body.compact-home .cinema-hero .hero-copy{max-width:min(780px,100%)!important}
+html body.compact-home .countdown-band{margin:24px auto!important;max-width:1320px}
+html body.compact-home #team{padding:28px 0 32px!important;min-height:0!important;margin:0!important;background:radial-gradient(ellipse at 10% 15%,#50207155,transparent 65%),radial-gradient(ellipse at 95% 55%,#00778d44,transparent 65%),#130b24!important}
+html body.compact-home #team .team-wrap{max-width:1000px!important}
+html body.compact-home #team .team-heading{margin-bottom:18px!important}
+html body.compact-home #team .team-heading h2{font-size:clamp(1.6rem,3vw,2.5rem)!important;margin:8px 0!important}
+html body.compact-home #team .team-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}
+html body.compact-home #team .team-card img{aspect-ratio:1.02!important;object-position:center 20%!important}
+html body.compact-home #team .team-label{padding:24px 8px 10px!important}
+html body.compact-home #team .team-label h3{font-size:1.25rem!important}
+html body.compact-home #team .team-label small{display:none!important}
+html body.compact-home #team .team-credit{margin:16px 0 0!important}
+@media(max-width:700px){html body.compact-home .cinema-hero .hero-inner{min-height:100svh!important;padding-top:clamp(170px,48vw,230px)!important;padding-bottom:115px!important}html body.compact-home #team .team-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}}
+@media(prefers-reduced-motion:reduce){html body.compact-home .cinema-hero .hero-copy [data-hero-reveal]{animation:none!important;opacity:1!important;visibility:visible!important;transform:none!important}}
+
+/* ID specificity defeats legacy premium-ready heading animation declarations. */
+html body.compact-home .cinema-hero #heroTitle :is(.headline-line,em){animation:none!important}
+html[data-hero-entrance="waiting"] body.compact-home .cinema-hero #heroTitle [data-hero-reveal]{animation:none!important;visibility:hidden!important;opacity:0!important}
+html[data-hero-entrance="running"] body.compact-home .cinema-hero #heroTitle [data-hero-reveal]{animation:auroraOnceEntrance .85s var(--entrance-delay,0s) cubic-bezier(.2,.7,.2,1) both!important;visibility:visible!important}
+@media(prefers-reduced-motion:reduce){html[data-hero-entrance] body.compact-home .cinema-hero #heroTitle [data-hero-reveal]{animation:none!important;opacity:1!important;visibility:visible!important}}
