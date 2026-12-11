@@ -1,0 +1,18 @@
+/* Motion only: no layout or navigation redesign. */
+#heroTitle .headline-line{display:block; color:#fff!important;background:none!important;-webkit-text-fill-color:currentColor!important;overflow-wrap:normal;}
+#heroTitle .headline-year{display:inline;color:#e48bff!important;background:linear-gradient(95deg,#b580ff,#f989ff,#d54aff,#70d9ff,#b580ff)!important;background-size:260% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:year-flow 7s ease-in-out infinite;}
+@keyframes year-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes aurora-line-in{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes aurora-copy-in{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.motion-ready .cinema-hero .hero-copy{animation:none!important;}
+.motion-ready #heroTitle .headline-line{animation:aurora-line-in .72s cubic-bezier(.2,.75,.2,1) both;animation-delay:.13s;}
+.motion-ready #heroTitle .headline-line:nth-child(2){animation-delay:.32s;}
+.motion-ready #heroTitle em{animation:aurora-line-in .65s .54s both;}
+.motion-ready .hero-copy .cinema-kicker{animation:aurora-copy-in .55s both;}
+.motion-ready .hero-copy>p{animation:aurora-copy-in .65s .68s both;}
+.motion-ready .hero-copy .cinema-meta{animation:aurora-copy-in .6s .82s both;}
+.motion-ready .hero-copy .hero-actions{animation:aurora-copy-in .6s .94s both;}
+.motion-ready .hero-copy .hero-discover{animation:aurora-copy-in .6s 1.05s both;}
+.motion-ready .title-reveal{opacity:0;transform:translateY(14px);transition:opacity .58s ease,transform .58s cubic-bezier(.2,.8,.2,1);}
+.motion-ready .title-reveal.is-visible{opacity:1;transform:translateY(0);}
+@media(prefers-reduced-motion:reduce){#heroTitle *, .motion-ready .hero-copy *, .motion-ready .title-reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important;}}

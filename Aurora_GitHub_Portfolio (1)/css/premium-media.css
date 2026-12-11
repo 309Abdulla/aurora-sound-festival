@@ -1,0 +1,131 @@
+/* Final shared video and flat header rules. No photo is used as a video fallback. */
+html body .cinema-hero,html body [data-party-banner],html body .cinema-hero:not(:has(.hero-video.has-frame)),html body [data-party-banner]:not(:has(.party-video.has-frame)){background-image:radial-gradient(ellipse at 78% 25%,#44215e 0%,transparent 56%),radial-gradient(ellipse at 20% 80%,#123943 0%,transparent 60%)!important;background-color:#100b20!important}
+html body .cinema-hero :is(.hero-photo,.cinema-portrait),html body [data-party-banner] .team-backdrop{display:none!important}
+html body .cinema-hero::before,html body [data-party-banner]::before{background-image:none!important}
+html body .hero-video,html body .party-video{opacity:0!important;transition:opacity .32s ease!important;object-fit:cover!important;pointer-events:none!important;z-index:-2!important}
+html body .hero-video.has-frame,html body .party-video.has-frame{opacity:1!important}
+html body :is(.hero-video,.party-video).aurora-front{z-index:-1!important}
+/* Keep content overlay above both video layers (without changing original DOM). */
+html body .cinema-hero::after,html body [data-party-banner]::after{z-index:0!important;pointer-events:none!important}
+html body .cinema-hero .hero-inner,html body .cinema-video-tools,html body [data-party-banner]>.party-controls,html body [data-party-banner]>.club-media-status{z-index:3!important}
+html body .site-header,html body .site-header.scrolled,html body:has(.cinema-hero) .site-header.scrolled,html[data-theme=light] body .site-header.scrolled{position:fixed!important;inset:0 0 auto!important;z-index:1000!important;border:0!important;box-shadow:none!important;outline:0!important}
+html body .site-header .header-inner,html body .site-header #siteNav,html body .site-header #siteNav a{border:0!important;box-shadow:none!important;outline-offset:4px}
+#aurora-scroll-progress{display:none!important}
+html body .site-header #siteNav a{background:transparent!important;border-radius:0!important}
+html body .site-header #siteNav a:hover::after,html body .site-header #siteNav a[aria-current]::after{opacity:1!important;transform:scaleX(1)!important}
+html body .aurora-sound{width:auto!important;min-width:44px!important;display:inline-flex!important;align-items:center;gap:7px;border-radius:999px!important;padding:8px 11px!important;white-space:nowrap;background:#1a122bbb!important;border:1px solid #b98dff70!important;color:#f6edff!important}
+.aurora-wave{display:inline-flex;align-items:center;gap:2px;height:16px}.aurora-wave i{width:2px;height:5px;background:#daa2ff;border-radius:2px}.aurora-wave i:nth-child(2),.aurora-wave i:nth-child(4){height:10px}.aurora-wave i:nth-child(3){height:16px}.is-audible .aurora-wave i{animation:aurora-wave .46875s ease-in-out infinite alternate}.is-audible .aurora-wave i:nth-child(2n){animation-delay:.13s}.is-audible .aurora-wave i:nth-child(3){animation-delay:.22s}.sound-text{font-size:.72rem;font-weight:650}@keyframes aurora-wave{from{transform:scaleY(.35)}to{transform:scaleY(1.15)}}
+html body .trailer-dialog video:not(.has-frame){display:none!important}
+@media(max-width:700px){html body .cinema-hero .hero-video{object-position:60% center!important}.sound-text{font-size:.66rem}.aurora-sound{padding:5px 8px!important}}
+@media(prefers-reduced-motion:reduce){.aurora-wave i{animation:none!important}html body :is(.hero-video,.party-video){transition:none!important}}
+
+
+/* --- User-requested polish patch: larger programme cards, animated titles, flat nav emphasis --- */
+@keyframes auroraTextFlow{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+@keyframes auroraLineFlow{0%{background-position:0% 50%;opacity:.72}50%{opacity:1}100%{background-position:200% 50%;opacity:.72}}
+@keyframes auroraGlowPulse{0%,100%{text-shadow:0 0 14px rgba(233,155,255,.18),0 0 0 rgba(91,224,255,0)}50%{text-shadow:0 0 28px rgba(233,155,255,.3),0 0 16px rgba(91,224,255,.18)}}
+
+html body .site-header #siteNav{display:flex;align-items:center;gap:clamp(24px,2.6vw,42px)!important}
+html body .site-header #siteNav a{position:relative;padding:10px 0!important;font-weight:700!important;letter-spacing:.01em;color:#f4eeff!important;background:transparent!important}
+html body .site-header #siteNav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:999px;opacity:0;transform:scaleX(.45);transition:transform .24s ease,opacity .24s ease;background:linear-gradient(90deg,transparent 0%,#c55cff 22%,#6cecff 50%,#c55cff 78%,transparent 100%);background-size:200% 100%;animation:auroraLineFlow 4.8s linear infinite}
+html body .site-header #siteNav a:is(:hover,:focus-visible)::after,
+html body .site-header #siteNav a[aria-current="page"]::after{opacity:1;transform:scaleX(1)}
+html body .site-header #siteNav a[aria-current="page"]{background-image:linear-gradient(90deg,#f7f4ff 0%,#e8c4ff 25%,#ff7ce2 55%,#87efff 82%,#f7f4ff 100%)!important;background-size:220% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:auroraTextFlow 7s linear infinite,auroraGlowPulse 4.8s ease-in-out infinite}
+
+html body #heroTitle .headline-line,
+html body #programmeHeading,
+html body .performers-section .page-section-title,
+html body .stages-section .page-section-title,
+html body .experience-heading h1,
+html body .team-heading h2{background-image:linear-gradient(95deg,#ffffff 0%,#ffffff 22%,#f1b6ff 40%,#e150ff 52%,#7cebff 66%,#ffffff 82%,#ffffff 100%);background-size:240% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:auroraTextFlow 11s linear infinite,auroraGlowPulse 6s ease-in-out infinite}
+html body #heroTitle .headline-year,
+html body #programmeHeading .accent,
+html body .team-heading h2 em{background-image:linear-gradient(95deg,#ffb2ff 0%,#d93dff 28%,#63eaff 62%,#ffb2ff 100%)!important;background-size:230% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;animation:auroraTextFlow 5.3s linear infinite,auroraGlowPulse 3.8s ease-in-out infinite}
+html body #heroTitle em{position:relative;color:#ee9dff!important;text-shadow:0 0 18px rgba(213,88,255,.18)}
+html body .page-party .eyebrow,
+html body .cinema-kicker{letter-spacing:.24em!important;color:#dfc4ff!important;text-shadow:0 0 12px rgba(182,97,255,.22)}
+
+html body .featured-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+html body .discovery-card{padding:16px!important;border-radius:20px!important;background:linear-gradient(180deg,rgba(32,22,55,.97),rgba(22,18,37,.97))!important;border:1px solid rgba(181,128,255,.34)!important;box-shadow:0 12px 30px rgba(7,6,17,.28)}
+html body .discovery-card img{border-radius:14px!important;aspect-ratio:4/4.6!important;box-shadow:0 10px 24px rgba(7,6,17,.28)}
+html body .discovery-card strong{font-size:1.28rem!important}
+html body .discovery-card span{font-size:.95rem!important;color:#cabedf!important}
+
+html body .programme-hero{padding:36px 28px 30px!important;position:relative;overflow:hidden}
+html body .programme-hero::after{content:"";position:absolute;left:28px;right:28px;bottom:18px;height:2px;border-radius:999px;background:linear-gradient(90deg,transparent 0%,#cf6eff 25%,#6deeff 50%,#cf6eff 75%,transparent 100%);background-size:220% 100%;animation:auroraLineFlow 5s linear infinite}
+html body .programme-hero p{font-size:1.04rem;color:#efe6ff!important}
+
+html body .timetable-grid:not(.compact-list){grid-template-rows:repeat(var(--slots),2.2px)!important}
+html body .timetable-set,
+html body .timetable-set[data-stage=v02]{gap:12px!important;padding:10px 12px!important;min-height:82px;border-radius:16px!important;border-left-width:4px!important;box-shadow:0 10px 22px rgba(9,8,18,.18)}
+html body .timetable-set:hover{transform:translateY(-2px) scale(1.01);filter:brightness(1.1)!important;box-shadow:0 12px 28px rgba(8,6,18,.28),0 0 0 1px rgba(222,170,255,.36)!important}
+html body .set-portrait{width:54px;height:54px;flex:0 0 54px;border-radius:13px;object-fit:cover;border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 18px rgba(5,4,15,.26)}
+html body .set-label{display:flex;flex-direction:column;justify-content:center;min-width:0}
+html body .set-time{font-size:.92rem!important;font-weight:700!important;letter-spacing:.01em}
+html body .set-artist{font-size:1.5rem!important;line-height:1.02!important;font-weight:800!important}
+html body .set-stage{margin-top:4px;font-size:.86rem;color:#d8d1e8!important}
+html body .bookmark-button{width:46px!important;height:46px!important;align-self:center;border-radius:12px!important;background:rgba(255,255,255,.04)!important}
+html body .compact-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:10px!important}
+html body .compact-list .timetable-set{min-height:96px!important}
+
+html body .hero-copy>p{max-width:620px!important}
+html body .cinema-hero .hero-inner{align-items:center!important}
+
+@media(max-width:1150px){
+  html body .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  html body .site-header #siteNav{gap:14px!important}
+  html body .featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+  html body .discovery-card{padding:12px!important;border-radius:16px!important}
+  html body .discovery-card strong{font-size:1.02rem!important}
+  html body .discovery-card span{font-size:.82rem!important}
+  html body .timetable-grid:not(.compact-list){grid-template-rows:repeat(var(--slots),2.1px)!important}
+  html body .timetable-set,html body .timetable-set[data-stage=v02]{min-height:94px!important;padding:8px 8px 34px 8px!important;display:flex!important;align-items:flex-start!important;gap:8px!important}
+  html body .set-portrait{width:42px;height:42px;flex-basis:42px;border-radius:10px}
+  html body .set-time{font-size:.75rem!important}
+  html body .set-artist{font-size:1.02rem!important;line-height:1.08!important}
+  html body .bookmark-button{width:34px!important;height:34px!important;position:absolute!important;right:6px!important;bottom:6px!important}
+  html body .compact-list{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .site-header #siteNav a::after,
+  html body .site-header #siteNav a[aria-current="page"],
+  html body #heroTitle .headline-line,
+  html body #programmeHeading,
+  html body .performers-section .page-section-title,
+  html body .timetable-set,
+  html body .timetable-set:hover{animation:none!important;transform:none!important}
+}
+
+/* Audio controls and playback feedback */
+.trailer-transport{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}.trailer-seek-label{display:flex;flex:1;min-width:120px;flex-direction:column;gap:6px;color:#e1d3f4;font-size:.8rem}.trailer-seek-label input{width:100%;accent-color:#c27af9}.trailer-transport button{min-height:44px;flex-shrink:0}.aurora-audio-status{font-size:.78rem;line-height:1.4;color:#f3ddff;padding:6px 10px;border-radius:10px;background:#191027e8;max-width:290px}.aurora-audio-status[hidden],.trailer-transport[hidden]{display:none!important}.trailer-dialog .aurora-audio-status{max-width:none}.cinema-video-tools .aurora-audio-status,.party-controls .aurora-audio-status{position:absolute;right:0;bottom:calc(100% + 6px);width:240px}.trailer-dialog .trailer-transport{color:#fff}.trailer-dialog .trailer-transport .button{color:#fff}.trailer-dialog .trailer-transport button:disabled{opacity:.5;cursor:default}@media(max-width:600px){.trailer-transport{gap:7px}.trailer-seek-label{order:4;flex-basis:100%}.aurora-audio-status{font-size:.7rem}}
+
+/* Topic-specific fallback, only while no playable frame exists. No installer overlays. */
+html body .aurora-topic-fallback{position:absolute;inset:0;z-index:-3;pointer-events:none;background-position:center;background-size:cover;background-repeat:no-repeat;opacity:1;transition:opacity .25s ease;background-image:linear-gradient(100deg,#10091ac7,#160b2460),url('../images/crowd.jpg')}
+html body [data-media-state="playing"]>.aurora-topic-fallback{opacity:0}
+html body [data-media-topic="hero"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#0b0719aa,#1b0b331c),url('../images/hero.jpg')}
+html body [data-media-topic="programme"]>.aurora-topic-fallback,html body [data-media-topic="schedule"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#100b22c7,#160b2460),url('../images/main-stage.jpg')}
+html body [data-media-topic="lineup"]>.aurora-topic-fallback,html body [data-media-topic="search"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#100b22d0,#160b2440),url('../images/singer.jpg');background-position:center 44%}
+html body [data-media-topic="tickets"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#100b22c7,#160b2430),url('../images/booking-preview.svg')}
+html body [data-media-topic="stages"]>.aurora-topic-fallback,html body [data-media-topic="stage-main"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#100b22b0,#160b2440),url('../images/main-stage.jpg')}
+html body [data-media-topic="stage-dome"]>.aurora-topic-fallback{background-image:linear-gradient(90deg,#100b22b0,#160b2440),url('../images/dome-stage.jpg')}
+html body .aurora-preview-note{display:none;position:absolute;z-index:4;right:16px;top:12px;color:#f0e4ff;font-size:.68rem;padding:4px 8px;border-radius:7px;background:#130c25ab;pointer-events:none}
+html body [data-media-state="unavailable"]>.aurora-preview-note{display:block}
+html body .cinema-hero>.aurora-preview-note{top:calc(var(--nav-height,72px) + 9px)}
+html body .cinema-hero .club-media-status,html body [data-party-banner]>.club-media-status{display:none!important}
+html body [data-media-topic="tickets"]>.party-video{object-position:70% center!important}
+@media(max-width:700px){html body [data-media-topic="tickets"]>.party-video{object-position:75% center!important}html body .aurora-preview-note{font-size:.62rem;right:9px;top:8px}}
+/* Darken only the affected banners slightly for readable foreground typography. */
+html body [data-media-topic="programme"]::after,html body [data-media-topic="lineup"]::after,html body [data-media-topic="tickets"]::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,7,22,.76),rgba(11,7,22,.12) 75%),linear-gradient(0deg,rgba(11,7,22,.25),transparent 40%);pointer-events:none;z-index:0!important}
+html body [data-media-topic="tickets"]::after{background:linear-gradient(90deg,rgba(11,7,22,.72),transparent 60%)}
+/* Reserve the right side of the ticket hero for the animated booking walkthrough. */
+html body [data-media-topic="tickets"]>div:has(>h1){width:51%;max-width:700px;position:relative;z-index:2}
+html body [data-media-topic="tickets"]>div>h1{font-size:clamp(2.5rem,4.8vw,5.4rem)!important;line-height:1.08!important;max-width:100%;overflow-wrap:normal}
+@media(max-width:700px){
+ html body [data-media-topic="tickets"]>div:has(>h1){width:100%;max-width:none}
+ html body [data-media-topic="tickets"]>div>h1{font-size:clamp(2rem,8vw,3rem)!important}
+ html body [data-media-topic="tickets"][data-media-format="animation"]{padding-top:210px!important;min-height:390px!important}
+ html body [data-media-topic="tickets"][data-media-format="animation"]>.party-video{width:200%!important;max-width:none!important;left:auto!important;right:0!important;top:0!important;height:195px!important;object-fit:cover!important;object-position:right center!important}
+ html body [data-media-topic="tickets"][data-media-format="animation"]::after{background:linear-gradient(0deg,#100b20 0%,#100b20 44%,transparent 62%)}
+}

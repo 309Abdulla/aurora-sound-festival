@@ -1,0 +1,66 @@
+/* Master UI layer. Existing layout and routes remain intact. */
+:root{--aurora-letters:linear-gradient(100deg,#fff 0%,#e8d4ff 15%,#ec90ff 30%,#c6a4ff 45%,#89d7ff 58%,#b5f7ff 70%,#fff 85%,#fff 100%);--aurora-nav-text:linear-gradient(95deg,#e7bcff,#f49bff,#a8e9ff,#c1b1ff,#e7bcff)}
+html[data-theme=light]{--aurora-letters:linear-gradient(100deg,#261741,#7137ac,#a82c9c,#384db5,#006e86,#261741);--aurora-nav-text:linear-gradient(95deg,#6431a2,#96277f,#006e86,#6431a2)}
+@keyframes masterTextFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes masterLineFlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+html body :is(.master-gradient,#heroTitle .headline-line,#heroTitle .headline-line em,#heroTitle .headline-line span,.hero-kicker,.hero-copy .hero-subtitle){background-image:var(--aurora-letters)!important;background-size:270% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:masterTextFlow 8s ease-in-out infinite!important;text-shadow:none!important;filter:none!important}
+html body .cinema-hero :is(#heroTitle,.headline-line,.hero-subtitle,.hero-script){--aurora-letters:linear-gradient(100deg,#fff,#e9d5ff,#df86fa,#b9b1ff,#99ecff,#fff);}
+html body #heroTitle{letter-spacing:-.035em!important;line-height:.99!important;overflow:visible!important}
+html body .master-gradient.motion-revealed{animation:masterTextFlow 8s ease-in-out infinite,masterHeadingReveal .65s cubic-bezier(.2,.65,.3,1) both!important}
+@keyframes masterHeadingReveal{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+html body .site-header #siteNav a:is(:hover,:focus-visible,[aria-current="page"]){background-image:var(--aurora-nav-text)!important;background-color:transparent!important;background-size:240% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;color:transparent!important;animation:masterTextFlow 5s ease-in-out infinite!important;text-shadow:none!important}
+html body .site-header #siteNav a::after{left:0!important;right:0!important;bottom:-3px!important;height:3px!important;background:linear-gradient(90deg,transparent,#df6bff 24%,#f3a8ff 42%,#91d7ff 60%,#5de0ef 75%,transparent)!important;background-size:180% 100%!important;filter:drop-shadow(0 0 5px #bd57ef) drop-shadow(0 0 9px #7569ed);box-shadow:none!important;animation:masterLineFlow 3.8s ease-in-out infinite!important}
+html body .site-header #siteNav a:not(:hover):not(:focus-visible):not([aria-current])::after{opacity:0!important}
+/* 50-minute slots get 160px, leaving the 10-minute breaks visible. Shorter slots use smaller media. */
+html body .timetable-grid:not(.compact-list){grid-template-rows:repeat(var(--slots),3.3px)!important;overflow:visible!important;isolation:isolate}
+html body .timetable-set,html body .timetable-set[data-stage=v02]{position:relative!important;min-height:0!important;gap:12px!important;padding:12px 13px!important;border:1px solid #9b78d66b!important;border-radius:17px!important;background:linear-gradient(135deg,rgba(120,63,166,.38),rgba(46,26,81,.75) 52%,rgba(50,56,107,.56))!important;box-shadow:inset 0 1px 0 #e1cbff29,0 7px 18px #09051327!important;transition:transform .38s cubic-bezier(.2,.75,.25,1),box-shadow .38s,border-color .38s!important;align-items:center!important;z-index:1;overflow:visible!important}
+html body .timetable-set[data-stage=v02]{background:linear-gradient(135deg,#225a785e,#163a57bf 54%,#1a416176)!important;border-color:#68bce268!important}
+html body .timetable-set .set-portrait{display:block!important;width:clamp(65px,6vw,100px)!important;height:clamp(65px,6vw,100px)!important;max-height:100%;flex:0 0 clamp(65px,6vw,100px)!important;object-fit:cover!important;border-radius:12px!important}
+html body .timetable-set .set-artist{font-size:clamp(1.15rem,1.55vw,1.55rem)!important;font-weight:800!important;line-height:1.15!important;overflow-wrap:anywhere}
+html body .timetable-set .set-time{font-size:.99rem!important;font-weight:650!important;line-height:1.18!important;margin:0 0 4px!important}
+html body .set-meta{font-size:.76rem;line-height:1.15;margin:3px 0 0;color:var(--studio-muted,#d5c8e8);overflow-wrap:anywhere}
+html body .timetable-set .bookmark-button{position:relative!important;inset:auto!important;flex:0 0 44px;width:44px!important;height:44px!important;align-self:center!important;margin-left:auto}
+html body .timetable-set .bookmark-button svg{width:26px!important;height:26px!important}
+html body .timetable-set.short-set .set-portrait{width:56px!important;height:56px!important;flex-basis:56px!important}
+html body .timetable-set.short-set{padding:7px 10px!important}
+html body .timetable-set.short-set .set-meta{display:none}
+html body .compact-list .timetable-set{min-height:132px!important}
+html body .featured-grid,html body #artistList,html body .artist-grid{overflow:visible!important;isolation:isolate}
+html body :is(.discovery-card,.artist-card,.performer-related-card){position:relative!important;z-index:1;transform-origin:center;transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s!important;will-change:auto}
+html body :is(.discovery-card,.artist-card,.performer-related-card) img{transition:transform .4s cubic-bezier(.2,.7,.2,1)!important}
+@media(hover:hover) and (pointer:fine){html body :is(.discovery-card,.artist-card,.performer-related-card):hover{transform:perspective(900px) translateY(-8px) scale(1.11)!important;z-index:15!important;border-color:#d899ff!important;box-shadow:0 0 0 1px #d399ff,0 0 22px #bb5def65,0 0 40px #4ccde944,0 22px 45px #09031f80!important}html body :is(.discovery-card,.artist-card,.performer-related-card):hover img{transform:scale(1.035)!important}html body .timetable-set:hover{transform:translateY(-2px) scale(1.025)!important;z-index:12!important;box-shadow:0 0 0 1px #d899ff,0 0 18px #ad74ff70,0 15px 25px #06031660!important}}
+html body :is(.discovery-card,.artist-card,.performer-related-card,.timetable-set):focus-within{z-index:15!important;outline:2px solid #bc8bf6;outline-offset:2px}
+html[data-theme=light] body .timetable-set{background:linear-gradient(135deg,#f1e5fc,#e1e5fa)!important;border-color:#b9a3d8!important;color:#211633!important}
+html[data-theme=light] body .timetable-set[data-stage=v02]{background:linear-gradient(135deg,#d9eef6,#e2edf9)!important;border-color:#8bb5cf!important}
+html[data-theme=light] body .timetable-set :is(.set-time,.set-artist,.set-meta){color:#211633!important}
+.lineup-disclosure{font-size:.79rem;line-height:1.4;text-align:center;margin:0!important;padding:9px 14px;color:var(--studio-muted,#d0c3e7);background:var(--studio-panel,#241836);position:relative;z-index:4}
+html[data-theme=light] .lineup-disclosure{color:#47345c;background:#eee5f8}
+.photo-credit{font-size:.78rem;line-height:1.45;margin:8px 0;overflow-wrap:anywhere}
+.photo-credit a{color:inherit;text-decoration:underline}
+@media(max-width:1150px){html body .programme-dashboard{grid-template-columns:minmax(0,1fr)!important}html body .programme-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){html body .programme-side{grid-template-columns:1fr}html body .timetable-grid:not(.compact-list){grid-template-rows:repeat(var(--slots),3.5px)!important}html body .timetable-set,html body .timetable-set[data-stage=v02]{flex-wrap:wrap!important;padding:6px!important;gap:5px!important;align-content:center!important;min-height:0!important}html body .timetable-set .set-portrait{width:42px!important;height:42px!important;flex-basis:42px!important}html body .timetable-set .set-label{flex:1 1 55px!important;min-width:0}html body .timetable-set .set-artist{font-size:.91rem!important}html body .timetable-set .set-time{font-size:.72rem!important}html body .timetable-set .set-meta{font-size:.63rem}html body .timetable-set .bookmark-button{width:35px!important;height:35px!important;flex-basis:35px}html body .timetable-set .bookmark-button svg{width:20px!important;height:20px!important}html body .compact-list .timetable-set .set-portrait{width:86px!important;height:86px!important;flex-basis:86px!important}html body .compact-list .timetable-set .set-artist{font-size:1.15rem!important}html body .compact-list .timetable-set{min-height:120px!important;flex-wrap:nowrap!important}html body .timetable-set.short-set .set-portrait{display:none!important}}
+@media(prefers-reduced-motion:reduce){html body :is(.master-gradient,#heroTitle .headline-line,#heroTitle .headline-line span,#heroTitle .headline-line em,.site-header #siteNav a,.site-header #siteNav a::after){animation:none!important;background-position:0 50%!important}html body :is(.artist-card,.discovery-card,.performer-related-card,.timetable-set){transition:none!important;transform:none!important}html body :is(.artist-card,.discovery-card,.performer-related-card) img{transform:none!important;transition:none!important}}
+html body #heroTitle{background:none!important;-webkit-text-fill-color:initial!important;color:white!important;animation:masterHeadingReveal .8s both!important}
+html body #heroTitle em{background-image:var(--aurora-letters)!important;background-size:260% 100%!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;animation:masterTextFlow 7s ease-in-out infinite!important;text-shadow:none!important}
+html body #heroTitle .headline-line{animation:masterTextFlow 8s ease-in-out infinite,masterHeadingReveal .7s both!important}
+html body #heroTitle .headline-year{background-image:linear-gradient(100deg,#f6d4ff,#de69ff,#8be9ff,#f7d8ff)!important;animation:masterTextFlow 7s ease-in-out infinite!important}
+html body .timetable-day{overflow:visible!important}
+@media(max-width:1280px){html body .site-header #siteNav:not(.open){display:none!important}html body .site-header #siteNav.open{display:flex!important;gap:14px!important}}
+@media(prefers-reduced-motion:reduce){html body #heroTitle,html body #heroTitle em,html body #heroTitle .headline-line,html body #heroTitle .headline-year{animation:none!important}}
+html body #home-lineup>.lineup-disclosure{margin:0 0 20px!important;border-radius:10px;z-index:1}
+html body :is(.artist-card,.discovery-card,.performer-related-card):focus-visible{transform:perspective(900px) translateY(-5px) scale(1.08)!important;box-shadow:0 0 24px #bd72ff66!important}
+@media(prefers-reduced-motion:reduce){html body :is(.artist-card,.discovery-card,.performer-related-card):focus-visible{transform:none!important}}
+
+/* Festival refinement: links float over the video; no separate header surface. */
+html body:has(.cinema-hero) header.site-header,html body:has(.cinema-hero) header.site-header.scrolled,html body:has(.cinema-hero) header.site-header:has(#siteNav.open),html body header.site-header,html body header.site-header.scrolled,html[data-theme=light] body header.site-header,html[data-theme=light] body header.site-header.scrolled{background:transparent!important;background-image:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:0!important;box-shadow:none!important;outline:none!important;position:fixed!important;inset:0 0 auto!important;z-index:1000!important;}
+html body header.site-header .header-inner{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body header.site-header::before,html body header.site-header::after,html body header.site-header .header-inner::before,html body header.site-header .header-inner::after,#aurora-scroll-progress{display:none!important}
+@media(min-width:1281px){html body header.site-header #siteNav{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
+html body header.site-header #siteNav a{border:0!important;box-shadow:none!important;text-shadow:0 1px 4px #080518!important}
+html[data-theme=light] body:not(:has(.cinema-hero)) header.site-header #siteNav a{text-shadow:none!important}
+html body:has(.cinema-hero) header.site-header :is(.brand,#siteNav a,.nav-utilities .utility-link,.theme-toggle){color:#fff!important;text-shadow:0 1px 5px #080518!important}
+html body #heroTitle .headline-line .headline-year{display:inline!important;background:none!important;background-image:none!important;background-clip:border-box!important;-webkit-background-clip:border-box!important;color:#cb54f2!important;-webkit-text-fill-color:#cb54f2!important;font-weight:900!important;animation:none!important;text-shadow:0 2px 18px #bf40ff33!important;filter:none!important}
+.photo-credit.remote-credit{font-size:.76rem;line-height:1.4}
+.remote-credit{display:block;color:inherit;opacity:.8;font-size:.64rem;line-height:1.2;overflow-wrap:anywhere;margin-top:4px}
+.timetable-set .remote-credit{position:absolute;bottom:3px;left:13px;right:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.55rem;pointer-events:none}
+@media(max-width:700px){.timetable-set .remote-credit{display:none}}
